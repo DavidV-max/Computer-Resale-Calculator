@@ -115,7 +115,7 @@ function FloatingPhoneButton() {
   return (
     <a
       href="tel:9055645593"
-      className="fixed bottom-6 right-6 z-50 bg-purple-600 text-white rounded-full p-4 shadow-lg hover:bg-purple-700 transition-all duration-300 hover:scale-110"
+      className="fixed bottom-6 right-6 z-50 bg-purple-600 text-white rounded-full p-4 shadow-lg hover:bg-purple-700 transition-all duration-300 hover:scale-110 animate-bounce-slow"
       onMouseEnter={() => setIsRinging(true)}
       onMouseLeave={() => setIsRinging(false)}
     >

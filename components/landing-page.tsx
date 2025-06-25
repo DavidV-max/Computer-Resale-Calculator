@@ -1,6 +1,10 @@
 "use client"
 import { Laptop, Monitor, Server, Workflow, Network, Printer, ScreenShare } from "lucide-react"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import ResaleCalculator from "./resale-calculator"
+import MarketTrends from "./market-trends"
+import BulkValuation from "./bulk-valuation"
+import { Calculator, TrendingUp, Package } from "lucide-react"
 
 export default function LandingPage() {
   return (
@@ -21,8 +25,37 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <ResaleCalculator />
+        {/* New Tabbed Interface */}
+        <Tabs defaultValue="calculator" className="w-full mb-16">
+          <TabsList className="grid w-full grid-cols-3 mb-8 bg-white/80 backdrop-blur-sm">
+            <TabsTrigger value="calculator" className="flex items-center gap-2">
+              <Calculator className="h-4 w-4" />
+              Single Device
+            </TabsTrigger>
+            <TabsTrigger value="bulk" className="flex items-center gap-2">
+              <Package className="h-4 w-4" />
+              Bulk Valuation
+            </TabsTrigger>
+            <TabsTrigger value="trends" className="flex items-center gap-2">
+              <TrendingUp className="h-4 w-4" />
+              Market Trends
+            </TabsTrigger>
+          </TabsList>
 
+          <TabsContent value="calculator">
+            <ResaleCalculator />
+          </TabsContent>
+
+          <TabsContent value="bulk">
+            <BulkValuation />
+          </TabsContent>
+
+          <TabsContent value="trends">
+            <MarketTrends />
+          </TabsContent>
+        </Tabs>
+
+        {/* Restored Device Categories Section */}
         <div className="mt-16">
           <h2 className="text-2xl font-semibold text-blue-700 mb-6 text-center">Supported Device Categories</h2>
           <div className="grid md:grid-cols-3 lg:grid-cols-7 gap-4 max-w-4xl mx-auto">
@@ -71,6 +104,7 @@ export default function LandingPage() {
           </div>
         </div>
 
+        {/* Restored Why Use Our Calculator Section */}
         <div className="mt-16 text-center">
           <h2 className="text-2xl font-semibold text-blue-700 mb-4">Why Use Our Calculator?</h2>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">

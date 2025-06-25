@@ -2,9 +2,10 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Calendar } from "@/components/ui/calendar"
-import { BarChart, PieChart, LineChart, TrendingUp, DollarSign, TrendingDown } from "lucide-react"
+import { BarChart, PieChart, LineChart, TrendingUp, DollarSign, TrendingDown, CalendarIcon } from "lucide-react"
 import { useState } from "react"
+import { format } from "date-fns"
+import { DatePicker } from "./date-picker"
 
 export default function AdminAnalytics() {
   const [date, setDate] = useState<Date | undefined>(new Date())
@@ -14,8 +15,9 @@ export default function AdminAnalytics() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-3xl font-bold tracking-tight">Analytics</h2>
-        <div className="flex items-center gap-2">
-          <Tabs defaultValue="30days">
+        <div className="flex items-center gap-4">
+          <DatePicker date={date} onDateChange={setDate} placeholder="Select date for history" />
+          <Tabs defaultValue="30days" onValueChange={setPeriod}>
             <TabsList>
               <TabsTrigger value="7days">7 days</TabsTrigger>
               <TabsTrigger value="30days">30 days</TabsTrigger>
@@ -157,29 +159,43 @@ export default function AdminAnalytics() {
       <Card>
         <CardHeader>
           <CardTitle>Valuation History</CardTitle>
-          <CardDescription>Recent device valuations</CardDescription>
+          <CardDescription>
+            Recent device valuations{date ? ` for ${format(date, "MMMM d, yyyy")}` : " for selected period"}
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="rounded-md border">
-            <div className="grid grid-cols-5 bg-slate-50 p-3 text-xs font-medium">
+          <div className="rounded-md border overflow-hidden">
+            <div className="grid grid-cols-5 bg-slate-50 p-3 text-xs font-medium border-b">
               <div>Date</div>
               <div>Device Type</div>
               <div>Brand/Model</div>
               <div>Specifications</div>
               <div>Estimated Value</div>
             </div>
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="grid grid-cols-5 border-t p-3 text-sm">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-3.5 w-3.5 text-slate-500" />
-                  <span>{new Date(Date.now() - i * 86400000).toLocaleDateString()}</span>
+            <div className="divide-y">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="grid grid-cols-5 p-3 text-sm hover:bg-slate-50">
+                  <div className="flex items-center gap-2">
+                    <CalendarIcon className="h-3.5 w-3.5 text-slate-500" />
+                    <span>{new Date(Date.now() - i * 86400000).toLocaleDateString()}</span>
+                  </div>
+                  <div className="text-slate-700">{i % 3 === 0 ? "Laptop" : i % 3 === 1 ? "Desktop" : "Tablet"}</div>
+                  <div className="font-medium">
+                    {i % 4 === 0
+                      ? "Dell XPS 15"
+                      : i % 4 === 1
+                        ? "MacBook Pro"
+                        : i % 4 === 2
+                          ? "HP Pavilion"
+                          : "Surface Pro"}
+                  </div>
+                  <div className="text-slate-600">
+                    {i % 2 === 0 ? "i7, 16GB RAM, 512GB SSD" : "i5, 8GB RAM, 256GB SSD"}
+                  </div>
+                  <div className="font-semibold text-green-600">${Math.floor(300 + Math.random() * 800)}</div>
                 </div>
-                <div>Laptop</div>
-                <div>Dell XPS 15</div>
-                <div>i7, 16GB RAM, 512GB SSD</div>
-                <div className="font-medium">${Math.floor(400 + Math.random() * 600)}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </CardContent>
       </Card>
