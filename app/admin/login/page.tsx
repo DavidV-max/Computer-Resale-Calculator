@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -25,9 +26,7 @@ export default function AdminLogin() {
     setError(null)
 
     try {
-      console.log("Attempting login with:", email)
       const result = await signIn(email, password)
-      console.log("Login result:", result)
 
       if (result.success && result.user) {
         // For demo purposes, allow any successful login to access admin
@@ -100,6 +99,11 @@ export default function AdminLogin() {
               {isLoading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
+          <div className="flex justify-end">
+            <Link href="/admin/forgot-password" className="text-sm font-medium text-blue-700 hover:underline">
+              Forgot your password?
+            </Link>
+          </div>
         </CardContent>
         <CardFooter className="bg-gradient-to-r from-blue-50 to-sky-50 flex flex-col gap-4">
           <p className="text-xs text-center text-slate-500">

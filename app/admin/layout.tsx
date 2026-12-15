@@ -1,11 +1,7 @@
 "use client"
 
 import type React from "react"
-import { Inter } from "next/font/google"
 import { useState, useEffect } from "react"
-import "../globals.css"
-
-const inter = Inter({ subsets: ["latin"] })
 
 // Animated calculator component from the front page
 function AnimatedCalculatorLogo({ className }: { className?: string }) {
@@ -51,21 +47,15 @@ export default function AdminLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        {/* Very top admin panel header with animated calculator logo */}
-        <div className="bg-slate-800 text-white p-2 flex items-center">
-          <div className="flex items-center gap-2">
-            <AnimatedCalculatorLogo className="h-6 w-6" />
-            <span className="font-medium">Admin Panel</span>
-          </div>
-
-          {/* Timestamp to verify deployment */}
-          <div className="ml-auto text-xs opacity-70">Updated: {new Date().toISOString()}</div>
+    <>
+      {/* Very top admin panel header with animated calculator logo */}
+      <div className="flex items-center bg-slate-800 p-2 text-white">
+        <div className="flex items-center gap-2">
+          <AnimatedCalculatorLogo className="h-6 w-6" />
+          <span className="font-medium">Admin Panel</span>
         </div>
-
-        {children}
-      </body>
-    </html>
+      </div>
+      {children}
+    </>
   )
 }
